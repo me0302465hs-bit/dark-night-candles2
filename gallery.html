@@ -1,0 +1,73 @@
+ gallery.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Night Candles - Gallery</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #1a1a2e; color: #ffffff; margin: 0; padding: 0; }
+        header { background-color: #6c5ce7; padding: 20px; text-align: center; }
+        nav { background-color: #1a1a2e; padding: 10px; }
+        nav a { color: #ffffff; margin: 0 15px; text-decoration: none; }
+        nav a:hover { color: #6c5ce7; }
+        .logo { font-size: 2em; font-weight: bold; }
+        .content { padding: 20px; max-width: 800px; margin: 0 auto; text-align: center; }
+        .slider { position: relative; width: 100%; max-width: 400px; margin: 0 auto; }
+        .slider img { width: 100%; display: none; }
+        .slider img.active { display: block; }
+        .prev, .next { position: absolute; top: 50%; transform: translateY(-50%); background-color: #6c5ce7; color: white; border: none; padding: 10px; cursor: pointer; }
+        .prev { left: 0; }
+        .next { right: 0; }
+        footer { background-color: #6c5ce7; text-align: center; padding: 10px; position: fixed; bottom: 0; width: 100%; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🌙 Dark Night Candles</div>
+    </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="content">
+        <h1>Gallery</h1>
+        <p>Take a look at our beautiful candles in action. Explore our Lavender Dream, Vanilla Night, and Citrus Burst scents, along with other handcrafted pieces.</p>
+        <div class="slider">
+            <img src="https://i.pinimg.com/736x/ec/c6/44/ecc644a061b6101b3a4c4f8438855ec7.jpg" alt="Lavender Dream Candle close-up" class="active">
+            <img src="https://i.pinimg.com/736x/50/c9/d7/50c9d7cf61d25046f6f81b6e3e309854.jpg" alt="Vanilla Night Candle lit">
+            <img src="https://i.pinimg.com/736x/3b/35/56/3b3556e1a34f58ec89ba10a185ebf446.jpg" alt="Citrus Burst Candle display">
+            <img src="https://cdn.pixabay.com/photo/2016/11/29/12/54/candle-1868970_960_720.jpg" alt="Scented candles collection">
+            <button class="prev"><</button>
+            <button class="next">></button>
+        </div>
+    </div>
+    <footer>
+        &copy; 2026 Dark Night Candles. All rights reserved.
+    </footer>
+    <script>
+        let currentIndex = 0;
+        const images = document.querySelectorAll('.slider img');
+        const prevBtn = document.querySelector('.prev');
+        const nextBtn = document.querySelector('.next');
+
+        function showImage(index) {
+            images.forEach(img => img.classList.remove('active'));
+            images[index].classList.add('active');
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            showImage(currentIndex);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % images.length;
+            showImage(currentIndex);
+        });
+    </script>
+</body>
+</html>
